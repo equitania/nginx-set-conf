@@ -46,10 +46,14 @@ class TestStalwartTemplate:
     def test_no_basic_auth(self, tmp_path):
         assert "auth_basic" not in _render(tmp_path)
 
-    def test_auth_file_is_ignored_silently(self, tmp_path):
+    def test_auth_file_is_ignored_with_warning(self, tmp_path, capsys, caplog):
         # The template has no #authentication marker; an auth_file must not
-        # inject credentials in front of mail clients.
-        assert "auth_basic" not in _render(tmp_path, auth_file="/etc/nginx/authfile")
+        # inject credentials in front of mail clients. The operator is warned.
+        content = _render(tmp_path, auth_file="/etc/nginx/authfile")
+        assert "auth_basic" not in content
+        assert "WARNING: auth_file ignored" in capsys.readouterr().err
+        assert "has no #authentication marker" in caplog.text
+        assert "Set auth file" not in caplog.text
 
     def test_proxies_to_backend_port(self, tmp_path):
         assert "proxy_pass http://127.0.0.1:8080;" in _render(tmp_path, backend_ip="127.0.0.1")

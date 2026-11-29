@@ -58,6 +58,7 @@ DEFAULT_PORTS = {
     "kasm": "8443",
     "mailpit": "8025",
     "stalwart": "8080",
+    "roundcube": "8081",
     "qdrant": "6333",
     "flowise": "3000",
     "guacamole": "8080",

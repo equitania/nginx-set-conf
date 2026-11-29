@@ -1,5 +1,27 @@
 # RELEASE NOTES
 
+## Version 1.24.0 (29.11.2026)
+
+### Added
+
+- **[ADD]** **New template `roundcube` for Roundcube webmail.** For the Docker image
+  `roundcube/roundcubemail:<version>-apache` with its HTTP port published on `127.0.0.1` (suggested
+  port `8081`). It is an ordinary browser-facing app: forwarded headers so Roundcube knows it is
+  served over HTTPS, 300 s proxy timeouts, `robots.txt` that disallows indexing, optional basic
+  auth through `auth_file`, and `--enable_http3` is supported. The upload limit at the proxy is
+  `32M`, which leaves room for base64/multipart overhead above Roundcube's own 25M attachment
+  limit; keep `ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE` of the image below it.
+- **[ADD]** **Pairs with the `stalwart` template.** Roundcube talks IMAP/SMTP to the mail host
+  directly; nginx only serves the web UI, so a mail host needs one `stalwart` entry for the mail
+  server and one `roundcube` entry for the webmail name.
+
+### Changed
+
+- **[CHG]** **An `auth_file` for a template without basic-auth support now logs a warning.** The
+  vhost is still written, but without authentication; the run prints a yellow `WARNING:` line and
+  logs a warning instead of the misleading "Set auth file" message. Affects templates that have no
+  `#authentication` marker, such as `stalwart`.
+
 ## Version 1.23.0 (28.11.2026)
 
 ### Added

@@ -57,6 +57,7 @@ VALID_TEMPLATES = {
     "qdrant",
     "redirect",
     "redirect_ssl",
+    "roundcube",
     "stalwart",
     "static_public_ssl",
     "static_ssl",
