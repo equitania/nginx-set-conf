@@ -601,7 +601,7 @@ DEPLOY_OPTIONS = [
         is_flag=True,
         help=(
             "Add QUIC/HTTP/3 listeners and Alt-Svc header. Needs nginx >= 1.25.0 and UDP/443 open "
-            "in the firewall. Not for: fast_report, mailpit, redirect, redirect_ssl, "
+            "in the firewall. Not for: fast_report, mailpit, stalwart, redirect, redirect_ssl, "
             "default_ssl_reject, odoo_http"
         ),
     ),

@@ -147,6 +147,20 @@ Kasm:
   #cert_name: /etc/ssl/your-certificate.crt
   #cert_key: /etc/ssl/your-private-key.key
 
+Stalwart:
+  config_template: stalwart
+  ip:
+  domain: mail.example.com
+  port: 8080
+  cert_name: mail.example.com
+  #backend_ip: "::1"  # Optional: Backend IP for proxy_pass (default: 127.0.0.1)
+  #allowed_ips: "192.168.1.0/24,10.0.0.50"
+  #cert_name: /etc/ssl/your-certificate.crt
+  #cert_key: /etc/ssl/your-private-key.key
+  # No auth_file: the template has no basic-auth marker (it would break mail clients).
+  # Add further entries with the same template and port for autoconfig.<domain>,
+  # autodiscover.<domain> and mta-sts.<domain>.
+
 Mailpit:
   config_template: mailpit
   ip:

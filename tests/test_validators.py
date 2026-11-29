@@ -306,6 +306,7 @@ class TestValidateConfigTemplate:
             "qdrant",
             "redirect",
             "redirect_ssl",
+            "stalwart",
             "supabase",
             "wordpress",
         ]
@@ -441,6 +442,7 @@ class TestHttp3Exclusion:
         [
             "fast_report",
             "mailpit",
+            "stalwart",
             "redirect",
             "redirect_ssl",
             "default_ssl_reject",
@@ -448,7 +450,7 @@ class TestHttp3Exclusion:
         ],
     )
     def test_all_excluded_templates_reject_http3(self, template):
-        """Each of the 6 excluded templates must raise ValidationError with enable_http3=True."""
+        """Each of the 7 excluded templates must raise ValidationError with enable_http3=True."""
         with pytest.raises(ValidationError):
             validate_all_inputs(
                 config_template=template,

@@ -44,6 +44,7 @@ class TestTemplateRegistry:
             "qdrant",
             "redirect",
             "redirect_ssl",
+            "stalwart",
             "static_public_ssl",
             "static_ssl",
             "supabase",
@@ -138,6 +139,7 @@ class TestTemplateBackendIpPlaceholder:
             "portainer",
             "pwa",
             "qdrant",
+            "stalwart",
             "supabase",
             "wordpress",
         ]
@@ -219,6 +221,7 @@ class TestIpBoundListen:
         "qdrant",
         "redirect",
         "redirect_ssl",
+        "stalwart",
         "supabase",
         "wordpress",
     ]

@@ -57,6 +57,7 @@ VALID_TEMPLATES = {
     "qdrant",
     "redirect",
     "redirect_ssl",
+    "stalwart",
     "static_public_ssl",
     "static_ssl",
     "supabase",
@@ -72,6 +73,7 @@ VALID_TEMPLATES_COMPAT = {f"ngx_{t}" for t in VALID_TEMPLATES}
 # Rationale per template:
 #   fast_report      — server-to-server PDF API, no browser traffic
 #   mailpit          — dev SMTP test tool, internal-only
+#   stalwart         — mail server API with long-lived push streams, not verified over QUIC
 #   redirect         — HTTP-only, no TLS
 #   redirect_ssl     — trivial 301 response, QUIC overhead not worth it
 #   default_ssl_reject — SNI catch-all returns 444, no useful response
@@ -80,6 +82,7 @@ HTTP3_EXCLUDED_TEMPLATES = frozenset(
     {
         "fast_report",
         "mailpit",
+        "stalwart",
         "redirect",
         "redirect_ssl",
         "default_ssl_reject",

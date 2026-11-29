@@ -57,6 +57,7 @@ DEFAULT_PORTS = {
     "n8n": "5678",
     "kasm": "8443",
     "mailpit": "8025",
+    "stalwart": "8080",
     "qdrant": "6333",
     "flowise": "3000",
     "guacamole": "8080",
