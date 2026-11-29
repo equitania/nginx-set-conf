@@ -99,6 +99,7 @@ nginx-set-conf wizard --dry_run          # the optional deploy at the end change
 - `qdrant` - Qdrant vector database with SSL/HTTP2 and gRPC
 - `redirect` - Domain redirect without SSL
 - `redirect_ssl` - Domain redirect with SSL
+- `stalwart` - Stalwart mail server (WebUI, JMAP, CalDAV/CardDAV) with SSL/HTTP2: unbuffered, single-entry `X-Forwarded-For`, long timeouts, no upload limit at the proxy, no basic auth. Needs `STALWART_PUBLIC_URL=https://<domain>` and client IP source `xForwardedFor` with one hop on the Stalwart side; `autoconfig.`, `autodiscover.` and `mta-sts.` names are further entries with the same template and port
 - `static_public_ssl` - Public static site meant to be found by search engines and AI agents: clean URLs (`/page` serves `page.html`), markdown served as `text/markdown` (gzip, CORS, and the `.md` variant of a page for `Accept: text/markdown`), canonical `Link` headers, and for `/pdf/<name>.pdf` a `Link` to `/<name>.md`. Document root via `--root_path`
 - `static_ssl` - Static website / file-download hosting with SSL/HTTP2 (serves files from a local document root, no upstream backend; configure the root with `--root_path`, default `/opt/www`). Sends `X-Robots-Tag: noindex` — use `static_public_ssl` for sites that should be indexed
 - `supabase` - Supabase database server with SSL/HTTP2
@@ -565,11 +566,12 @@ The following 16 browser-facing templates support `--enable_http3`:
 
 ### Excluded templates
 
-The following 6 templates do not support `--enable_http3`. The tool rejects them with a clear
+The following 7 templates do not support `--enable_http3`. The tool rejects them with a clear
 error message:
 
 - `fast_report` — server-to-server PDF API, no browser traffic
 - `mailpit` — dev SMTP test tool, internal-only
+- `stalwart` — mail server API with long-lived push streams, not verified over QUIC
 - `redirect` — HTTP-only, no TLS, no HTTP/3
 - `redirect_ssl` — trivial 301 redirect, UDP/QUIC overhead not worth it
 - `default_ssl_reject` — SNI catch-all that returns 444, no useful response body
@@ -924,6 +926,7 @@ Die reine Flag-Form früherer Versionen funktioniert unverändert weiter: `--con
 - `qdrant` - Qdrant Vektordatenbank mit SSL/HTTP2 und gRPC
 - `redirect` - Domain-Weiterleitung ohne SSL
 - `redirect_ssl` - Domain-Weiterleitung mit SSL
+- `stalwart` - Stalwart-Mailserver (WebUI, JMAP, CalDAV/CardDAV) mit SSL/HTTP2: ungepuffert, genau ein `X-Forwarded-For`-Eintrag, lange Timeouts, kein Upload-Limit am Proxy, kein Basic-Auth. Stalwart braucht `STALWART_PUBLIC_URL=https://<domain>` und als Client-IP-Quelle `xForwardedFor` mit einem Hop; `autoconfig.`, `autodiscover.` und `mta-sts.` sind weitere Einträge mit gleichem Template und Port
 - `supabase` - Supabase Datenbankserver mit SSL/HTTP2
 - `wordpress` - WordPress im Docker-Container (offizielles Image, Apache-Variante) mit SSL/HTTP2: Rate-Limit für den Login, gesperrtes `xmlrpc.php` und kein PHP in Uploads, MCP-Endpunkt `/wp-json/mcp/` ohne Pufferung mit langen Timeouts, Browser-Cache für statische Dateien. Die Domain ohne `www` leitet ein `redirect_ssl`-Eintrag darauf um
 

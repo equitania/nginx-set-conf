@@ -1,5 +1,30 @@
 # RELEASE NOTES
 
+## Version 1.23.0 (28.11.2026)
+
+### Added
+
+- **[ADD]** **New template `stalwart` for the Stalwart mail server.** Stalwart publishes the mail
+  ports itself; the host nginx only proxies its HTTP listener (default `8080`, bound to
+  `127.0.0.1`), which serves the admin WebUI, JMAP, CalDAV/CardDAV, the OAuth/OIDC discovery under
+  `/.well-known/`, client autoconfiguration and the MTA-STS policy. Use `--config_template stalwart`
+  with `--port 8080`.
+- **[ADD]** **The client address reaches Stalwart as exactly one `X-Forwarded-For` entry.** The
+  template sets the header to `$remote_addr` instead of appending to what the client sent, so a
+  client cannot forge its address. On the Stalwart side set the client IP source to `xForwardedFor`
+  with one hop and `STALWART_PUBLIC_URL=https://<domain>`.
+- **[ADD]** **No buffering, long timeouts, no upload limit.** `proxy_buffering` and
+  `proxy_request_buffering` are off so JMAP push (SSE/WebSocket) and large attachments pass straight
+  through; send and read timeouts are one hour; `client_max_body_size 0` leaves size limits to
+  Stalwart.
+- **[ADD]** **HTTP/3 is not offered and basic auth is not available.** `--enable_http3` is rejected
+  for `stalwart` (long-lived push streams, not verified over QUIC). The template has no
+  `#authentication` marker on purpose, because a password prompt in front of it breaks mail
+  clients; an `auth_file` given for it is ignored without a warning.
+- **[ADD]** **Further names use the same template.** `autoconfig.<domain>`, `autodiscover.<domain>`
+  and `mta-sts.<domain>` are served by additional entries with the template `stalwart` and the same
+  port, each with its own certificate, as the tool always does.
+
 ## Version 1.22.1 (16.11.2026)
 
 ### Fixed
