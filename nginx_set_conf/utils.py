@@ -1129,7 +1129,17 @@ def execute_commands(
         content = _replace_placeholder(content, default_vars["template_grpc_port"], grpcport)
 
     # Handle authentication
-    if auth_file:
+    if auth_file and "#authentication" not in content:
+        logger.warning("auth_file %s ignored: template '%s' has no #authentication marker", auth_file, config_template)
+        click.echo(
+            click.style(
+                f"WARNING: auth_file ignored — template '{config_template}' has no basic-auth marker. "
+                "The vhost is written without authentication.",
+                fg="yellow",
+            ),
+            err=True,
+        )
+    elif auth_file:
         logger.info("Set auth file to %s", auth_file)
         # Indent like the marker: it sits inside a location in most templates
         # and at server level where the credentials have to cover every location.

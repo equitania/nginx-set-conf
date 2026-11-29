@@ -23,6 +23,7 @@ from nginx_set_conf.templates.pwa import TEMPLATE as PWA_TEMPLATE
 from nginx_set_conf.templates.qdrant import TEMPLATE as QDRANT_TEMPLATE
 from nginx_set_conf.templates.redirect import TEMPLATE as REDIRECT_TEMPLATE
 from nginx_set_conf.templates.redirect_ssl import TEMPLATE as REDIRECT_SSL_TEMPLATE
+from nginx_set_conf.templates.roundcube import TEMPLATE as ROUNDCUBE_TEMPLATE
 from nginx_set_conf.templates.stalwart import TEMPLATE as STALWART_TEMPLATE
 from nginx_set_conf.templates.static_public_ssl import TEMPLATE as STATIC_PUBLIC_SSL_TEMPLATE
 from nginx_set_conf.templates.static_ssl import TEMPLATE as STATIC_SSL_TEMPLATE
@@ -128,6 +129,7 @@ TEMPLATES = {
     "patchmon": PATCHMON_TEMPLATE,
     "wordpress": WORDPRESS_TEMPLATE,
     "stalwart": STALWART_TEMPLATE,
+    "roundcube": ROUNDCUBE_TEMPLATE,
     # Weitere Templates hier hinzufügen, wenn sie erstellt wurden
 }
 
@@ -152,6 +154,7 @@ TEMPLATE_DESCRIPTIONS = {
     "pwa": "Progressive Web App with ssl",
     "qdrant": "Qdrant vector database with ssl/http2 and gRPC",
     "redirect": "Redirect domain without ssl",
+    "roundcube": "Roundcube webmail with ssl/http2",
     "redirect_ssl": "Redirect domain with ssl",
     "static_public_ssl": "Static site with ssl, indexable and markdown-aware",
     "static_ssl": "Static files with ssl, not indexed (noindex)",

@@ -161,6 +161,19 @@ Stalwart:
   # Add further entries with the same template and port for autoconfig.<domain>,
   # autodiscover.<domain> and mta-sts.<domain>.
 
+Roundcube:
+  config_template: roundcube
+  ip:
+  domain: webmail.example.com
+  port: 8081
+  cert_name: webmail.example.com
+  #backend_ip: "::1"  # Optional: Backend IP for proxy_pass (default: 127.0.0.1)
+  #auth_file: authfile
+  #allowed_ips: "192.168.1.0/24,10.0.0.50"
+  #enable_http3: true
+  #cert_name: /etc/ssl/your-certificate.crt
+  #cert_key: /etc/ssl/your-private-key.key
+
 Mailpit:
   config_template: mailpit
   ip:

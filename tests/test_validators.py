@@ -306,6 +306,7 @@ class TestValidateConfigTemplate:
             "qdrant",
             "redirect",
             "redirect_ssl",
+            "roundcube",
             "stalwart",
             "supabase",
             "wordpress",

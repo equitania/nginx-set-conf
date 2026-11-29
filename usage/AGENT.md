@@ -11,7 +11,7 @@
 
 - **Invoke:** `nginx-set-conf <command> [options]` (runs as root on the nginx host)
 - **Install:** `uv tool install nginx-set-conf` (or `pip install nginx-set-conf`)
-- **Version:** 1.23.0
+- **Version:** 1.24.0
 - **Self-serve:** `nginx-set-conf capability-card` prints this card from the installed tool (live version injected)
 - **Framework:** Python / Click  ·  **Human docs:** `README.md` (EN/DE), `RELEASE_NOTES.md`
 
@@ -49,7 +49,7 @@ Defaults: `--target_path` = `/etc/nginx/conf.d`, `--backend_ip` = `127.0.0.1`, `
 ### Templates (`--config_template` / YAML `config_template`)
 `code_server`, `fast_report`, `flowise`, `guacamole`, `kasm`, `mailpit`, `n8n`, `nextcloud`,
 `odoo_http`, `odoo_ssl`, `patchmon`, `pgadmin`, `portainer`, `pwa`, `qdrant`, `redirect`,
-`redirect_ssl`, `stalwart`, `static_public_ssl`, `static_ssl`, `supabase`, `wordpress`. `default_ssl_reject` is listed
+`redirect_ssl`, `roundcube`, `stalwart`, `static_public_ssl`, `static_ssl`, `supabase`, `wordpress`. `default_ssl_reject` is listed
 but installed only via `setup-default`. Authoritative list: `nginx-set-conf templates`.
 
 | Need | Extra input |

@@ -99,6 +99,7 @@ nginx-set-conf wizard --dry_run          # the optional deploy at the end change
 - `qdrant` - Qdrant vector database with SSL/HTTP2 and gRPC
 - `redirect` - Domain redirect without SSL
 - `redirect_ssl` - Domain redirect with SSL
+- `roundcube` - Roundcube webmail (Docker, Apache image) with SSL/HTTP2: upload limit 32M for attachments, 300 s proxy timeouts, robots.txt disallow, optional basic auth. Pairs with `stalwart`: Roundcube talks IMAP/SMTP to the mail host directly, nginx only serves the web UI. Keep `ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE` below the proxy limit
 - `stalwart` - Stalwart mail server (WebUI, JMAP, CalDAV/CardDAV) with SSL/HTTP2: unbuffered, single-entry `X-Forwarded-For`, long timeouts, no upload limit at the proxy, no basic auth. Needs `STALWART_PUBLIC_URL=https://<domain>` and client IP source `xForwardedFor` with one hop on the Stalwart side; `autoconfig.`, `autodiscover.` and `mta-sts.` names are further entries with the same template and port
 - `static_public_ssl` - Public static site meant to be found by search engines and AI agents: clean URLs (`/page` serves `page.html`), markdown served as `text/markdown` (gzip, CORS, and the `.md` variant of a page for `Accept: text/markdown`), canonical `Link` headers, and for `/pdf/<name>.pdf` a `Link` to `/<name>.md`. Document root via `--root_path`
 - `static_ssl` - Static website / file-download hosting with SSL/HTTP2 (serves files from a local document root, no upstream backend; configure the root with `--root_path`, default `/opt/www`). Sends `X-Robots-Tag: noindex` — use `static_public_ssl` for sites that should be indexed
@@ -480,7 +481,7 @@ certificates via SNI fallback. Deploy `--setup_default` first.
 ## HTTP/3 / QUIC (--enable_http3)
 
 HTTP/3 opt-in support is available since v1.14.0. The `--enable_http3` flag adds QUIC + HTTP/3
-listen directives to 16 browser-facing SSL templates. By default the flag is **off** — existing
+listen directives to 17 browser-facing SSL templates. By default the flag is **off** — existing
 operators see no change until they explicitly set it. When HTTP/3 is unavailable (wrong nginx
 version, firewall closed), browsers automatically fall back to HTTP/2 over TCP and the feature
 degrades silently.
@@ -543,7 +544,7 @@ Both the CLI flag and the YAML key produce identical output.
 
 ### Supported templates
 
-The following 16 browser-facing templates support `--enable_http3`:
+The following 17 browser-facing templates support `--enable_http3`:
 
 | Template | Rationale |
 |----------|-----------|
@@ -563,6 +564,7 @@ The following 16 browser-facing templates support `--enable_http3`:
 | `static_public_ssl` | Public static sites — HTTP/3 lowers latency |
 | `qdrant` | REST port only — gRPC port stays HTTP/2 |
 | `wordpress` | Public website and admin UI |
+| `roundcube` | Webmail UI (PHP app, attachments up to 32M) |
 
 ### Excluded templates
 
@@ -926,6 +928,7 @@ Die reine Flag-Form früherer Versionen funktioniert unverändert weiter: `--con
 - `qdrant` - Qdrant Vektordatenbank mit SSL/HTTP2 und gRPC
 - `redirect` - Domain-Weiterleitung ohne SSL
 - `redirect_ssl` - Domain-Weiterleitung mit SSL
+- `roundcube` - Roundcube-Webmail (Docker, Apache-Image) mit SSL/HTTP2: Upload-Limit 32M für Anhänge, 300 s Proxy-Timeouts, robots.txt-Sperre, optional Basic-Auth. Passt zu `stalwart`: Roundcube spricht IMAP/SMTP direkt mit dem Mailserver, nginx liefert nur die Web-Oberfläche. `ROUNDCUBEMAIL_UPLOAD_MAX_FILESIZE` muss unter dem Proxy-Limit bleiben
 - `stalwart` - Stalwart-Mailserver (WebUI, JMAP, CalDAV/CardDAV) mit SSL/HTTP2: ungepuffert, genau ein `X-Forwarded-For`-Eintrag, lange Timeouts, kein Upload-Limit am Proxy, kein Basic-Auth. Stalwart braucht `STALWART_PUBLIC_URL=https://<domain>` und als Client-IP-Quelle `xForwardedFor` mit einem Hop; `autoconfig.`, `autodiscover.` und `mta-sts.` sind weitere Einträge mit gleichem Template und Port
 - `supabase` - Supabase Datenbankserver mit SSL/HTTP2
 - `wordpress` - WordPress im Docker-Container (offizielles Image, Apache-Variante) mit SSL/HTTP2: Rate-Limit für den Login, gesperrtes `xmlrpc.php` und kein PHP in Uploads, MCP-Endpunkt `/wp-json/mcp/` ohne Pufferung mit langen Timeouts, Browser-Cache für statische Dateien. Die Domain ohne `www` leitet ein `redirect_ssl`-Eintrag darauf um
