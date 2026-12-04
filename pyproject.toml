@@ -42,6 +42,9 @@ dev = [
     "pytest-mock>=3.15",
     "ruff>=0.16",
     "mypy>=2.3",
+    # Pilot: ty runs next to mypy, not instead of it. Pinned exactly because a
+    # ty minor release may report new errors.
+    "ty==1.1.0",
     "types-PyYAML>=6.0",
     "pre-commit>=4.0",
     "bump-my-version>=1.5",
@@ -113,6 +116,14 @@ addopts = "-v --tb=short --cov=nginx_set_conf --cov-report=term-missing --cov-fa
 
 [tool.coverage.run]
 omit = ["nginx_set_conf/nginx_set_conf.py"]
+
+# Pilot (started 04.12.2026): second type checker next to mypy. mypy stays the
+# gate; ty is advisory until the pilot is decided. Same scope as mypy.
+[tool.ty.environment]
+python-version = "3.10"
+
+[tool.ty.src]
+include = ["nginx_set_conf"]
 
 [tool.mypy]
 python_version = "3.10"

@@ -39,6 +39,11 @@ jobs:
       - name: Mypy (type check)
         run: uv run --python ${{ matrix.python-version }} mypy nginx_set_conf
 
+      # Pilot: ty is advisory. It reports findings but never fails the job.
+      - name: ty (pilot, advisory)
+        continue-on-error: true
+        run: uv run --python ${{ matrix.python-version }} ty check
+
       - name: Pytest (with coverage)
         run: uv run --python ${{ matrix.python-version }} pytest
 
