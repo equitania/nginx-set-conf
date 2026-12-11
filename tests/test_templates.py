@@ -1192,3 +1192,26 @@ class TestCertificateOnlyWhereUsed:
         monkeypatch.setattr(utils, "_create_cert_if_needed", lambda name, *a, **kw: calls.append(name) or True)
         assert self._deploy(tmp_path, "redirect_ssl", "old.example.com", "www.example.com") is True
         assert calls == ["old.example.com", "www.example.com"]
+
+
+class TestFastReportAppDataBlock:
+    """fr-api builds before 3.3.2 serve wwwroot/App_Data without login.
+
+    The proxy must refuse the folder for every build, ahead of the catch-all
+    proxy location, so a fixed build is protected twice and an old one at all.
+    """
+
+    def test_app_data_returns_404(self):
+        template = TEMPLATES["fast_report"]
+        match = re.search(r"location \^~ /App_Data/ \{\s*return 404;\s*\}", template)
+        assert match, "fast_report must block /App_Data/ with return 404"
+
+    def test_app_data_block_precedes_proxy_location(self):
+        template = TEMPLATES["fast_report"]
+        assert template.index("location ^~ /App_Data/") < template.index("location / {")
+
+    def test_app_data_block_has_no_proxy_pass(self):
+        template = TEMPLATES["fast_report"]
+        start = template.index("location ^~ /App_Data/")
+        block = template[start : template.index("}", start)]
+        assert "proxy_pass" not in block

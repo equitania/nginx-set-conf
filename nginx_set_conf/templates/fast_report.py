@@ -3,7 +3,7 @@ Template for FastReport NGINX configuration with SSL/HTTP2 support.
 """
 
 TEMPLATE = """# Template for FastReport configuration nginx incl. SSL/http2
-# 22.04.2026
+# 11.12.2026
 
 map $http_upgrade $connection_upgrade {
   default upgrade;
@@ -75,6 +75,13 @@ server {
     proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_set_header X-Real-IP $remote_addr;
+
+    # fr-api keeps its runtime data in wwwroot/App_Data (settings with password
+    # hashes and tokens, report data, logs, data protection keys). Builds before
+    # 3.3.2 serve that folder without login, so the proxy refuses it for every build.
+    location ^~ /App_Data/ {
+        return 404;
+    }
 
     # Proxy for docker
     location / {

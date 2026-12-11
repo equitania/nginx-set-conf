@@ -1,5 +1,19 @@
 # RELEASE NOTES
 
+## Version 1.24.1 (11.12.2026)
+
+### Fixed
+
+- **[FIX]** **`fast_report` now refuses `/App_Data/` with 404.** fr-api keeps its runtime data inside
+  the web root (`wwwroot/App_Data`): the settings file with password hashes, JWT key and REST
+  token, report data, logs and the data protection keys. Builds before 3.3.2 serve that folder to
+  anyone through their static file handler, and the template passed every path to the backend, so
+  each FastReport vhost generated with it exposed those files whenever an older build ran behind
+  it. The new `location ^~ /App_Data/ { return 404; }` sits ahead of `location /` and protects
+  every build, including old ones that will not get an update. Regenerate existing FastReport
+  vhosts to pick it up, and treat the credentials of any instance that answered
+  `GET /App_Data/settings/appsettings.json` with 200 as known: rotate them.
+
 ## Version 1.24.0 (29.11.2026)
 
 ### Added
